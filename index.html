@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Calorie Tracker" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Calorie Balance Tracker</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <!-- iOS may generate a screenshot icon if it ignores this SVG apple-touch-icon. -->
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Dependency-free · local-only</p>
+          <h1>Calorie Balance Tracker</h1>
+          <p class="hero-copy">Manually log calories, burn, and weight. Everything stays in your browser with localStorage.</p>
+        </div>
+        <button id="exportCsv" class="button button-dark" type="button">Export CSV</button>
+      </header>
+
+      <section id="warnings" class="warnings" aria-live="polite" hidden></section>
+
+      <section class="dashboard-grid" aria-label="Dashboard metrics">
+        <article class="card"><span>Latest net calories</span><strong id="latestNet">—</strong><small id="latestNetDetail">No entries yet</small></article>
+        <article class="card"><span>BMI</span><strong id="bmi">—</strong><small>Based on latest weight</small></article>
+        <article class="card"><span>Mifflin-St Jeor BMR</span><strong id="mifflinBmr">—</strong><small>Formula baseline</small></article>
+        <article class="card"><span>Katch-McArdle BMR</span><strong id="katchBmr">—</strong><small id="katchDetail">Add body fat % to enable</small></article>
+        <article class="card"><span>TDEE</span><strong id="tdee">—</strong><small>BMR × activity factor</small></article>
+        <article class="card accent"><span>Max daily calories</span><strong id="maxCalories">—</strong><small>To reach target date</small></article>
+        <article class="card"><span>Estimated in 1 week</span><strong id="estimateWeek">—</strong><small>Uses average daily net calories</small></article>
+        <article class="card"><span>Estimated in 1 month</span><strong id="estimateMonth">—</strong><small>30-day estimate</small></article>
+        <article class="card"><span>Estimated in 1 year</span><strong id="estimateYear">—</strong><small>365-day estimate</small></article>
+      </section>
+
+      <div class="two-column">
+        <section class="panel">
+          <div class="section-heading">
+            <p class="eyebrow">Profile & goal</p>
+            <h2>Set your baseline</h2>
+          </div>
+          <form id="profileForm" class="form-grid">
+            <label>Current weight (kg)<input id="currentWeightKg" name="currentWeightKg" type="number" min="1" step="0.1" required /></label>
+            <label>Height (cm)<input id="heightCm" name="heightCm" type="number" min="1" step="0.1" required /></label>
+            <label>Age<input id="age" name="age" type="number" min="1" step="1" required /></label>
+            <label>Biological sex
+              <select id="sex" name="sex">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </label>
+            <label>Activity level
+              <select id="activityLevel" name="activityLevel">
+                <option value="sedentary">Sedentary (1.2×)</option>
+                <option value="light">Lightly active (1.375×)</option>
+                <option value="moderate">Moderately active (1.55×)</option>
+                <option value="active">Very active (1.725×)</option>
+                <option value="athlete">Athlete / extra active (1.9×)</option>
+              </select>
+            </label>
+            <label>Body fat % (optional)<input id="bodyFatPercent" name="bodyFatPercent" type="number" min="1" max="99" step="0.1" /></label>
+            <label>Target weight (kg)<input id="targetWeightKg" name="targetWeightKg" type="number" min="1" step="0.1" /></label>
+            <label>Target date<input id="targetDate" name="targetDate" type="date" /></label>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <p class="eyebrow">Daily log</p>
+            <h2>Add or update a day</h2>
+          </div>
+          <form id="entryForm" class="entry-form">
+            <label>Date<input id="entryDate" name="date" type="date" required /></label>
+            <label>Calories consumed<input id="caloriesConsumed" name="caloriesConsumed" type="number" min="0" step="1" required /></label>
+            <label>Calories burned<input id="caloriesBurned" name="caloriesBurned" type="number" min="0" step="1" required /></label>
+            <label>Body weight (kg, optional)<input id="entryWeightKg" name="weightKg" type="number" min="1" step="0.1" /></label>
+            <button class="button" type="submit">Save day</button>
+          </form>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="section-heading">
+          <p class="eyebrow">Trends</p>
+          <h2>Simple charts</h2>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-card"><h3>Daily net calories</h3><div id="netChart" class="chart"></div></div>
+          <div class="chart-card"><h3>Body weight</h3><div id="weightChart" class="chart"></div></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <p class="eyebrow">History</p>
+          <h2>Records</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Consumed</th><th>Burned</th><th>Net</th><th>Weight</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

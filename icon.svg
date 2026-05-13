@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Calorie Tracker icon</title>
+  <desc id="desc">A blue rounded square with a green flame and white balance line.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#172554"/>
+      <stop offset="0.62" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#background)"/>
+  <circle cx="256" cy="212" r="104" fill="#ffffff" opacity="0.16"/>
+  <path d="M256 104c35 45 76 91 76 146 0 49-34 86-76 86s-76-37-76-86c0-55 41-101 76-146Z" fill="#22c55e"/>
+  <path d="M258 170c19 30 40 58 40 92 0 27-18 47-40 47s-41-20-41-47c0-34 22-62 41-92Z" fill="#dcfce7"/>
+  <path d="M124 374h264" stroke="#ffffff" stroke-width="34" stroke-linecap="round"/>
+  <path d="M176 374l40 58M336 374l-40 58" stroke="#ffffff" stroke-width="26" stroke-linecap="round"/>
+</svg>
